@@ -1,0 +1,6 @@
+f com.game.xiyou.sky_module.SanguoRequest.p1:I = f0p1
+f com.game.xiyou.sky_module.SanguoRequest.p2:I = f1p2
+f com.game.xiyou.sky_module.SanguoRequest.p3:I = f2p3
+f com.game.xiyou.sky_module.SanguoRequest.p4:I = f3p4
+f com.game.xiyou.sky_module.SanguoRequest.p5:I = f4p5
+f com.game.xiyou.sky_module.SanguoRequest.td:I = f5td

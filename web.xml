@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="http://java.sun.com/xml/ns/j2ee" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://java.sun.com/xml/ns/j2ee http://java.sun.com/xml/ns/j2ee/web-app_2_4.xsd" version="2.4">
+  <display-name>xiyou</display-name>
+ 
+
+
+  <servlet>
+    <servlet-name>start</servlet-name>
+    <servlet-class>com.game.xiyou.manager.StartServlet</servlet-class>
+	<load-on-startup>1</load-on-startup>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>start</servlet-name>
+    <url-pattern>/start</url-pattern>
+  </servlet-mapping>
+
+ <servlet>
+    <servlet-name>Send_RequestEntry</servlet-name>
+    <servlet-class>com.game.xiyou.sky_module.Send_RequestEntry</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>Send_RequestEntry</servlet-name>
+    <url-pattern>/Send_RequestEntry</url-pattern>
+  </servlet-mapping>
+  
+
+<servlet>
+    <servlet-name>Start_javaNS</servlet-name>
+    <servlet-class>com.game.xiyou.sky_module.Start_javaN</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>Start_javaNS</servlet-name>
+    <url-pattern>/Start_javaNS</url-pattern>
+  </servlet-mapping>
+
+ <servlet>
+    <servlet-name>Start_java</servlet-name>
+    <servlet-class>com.game.xiyou.sky_module.Start_java</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>Start_java</servlet-name>
+    <url-pattern>/Start_java</url-pattern>
+  </servlet-mapping>
+
+</web-app>
+

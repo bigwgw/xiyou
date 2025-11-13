@@ -1,0 +1,119 @@
+ package com.game.xiyou.hd;
+ 
+ import com.game.xiyou.bean.PhoneValidation;
+ import com.game.xiyou.db.HDDAO;
+ import com.game.xiyou.logic.ChatLogic;
+ import com.game.xiyou.logic.Goods_Logic;
+ import com.game.xiyou.logic.HDLogic;
+ import com.game.xiyou.logic.User;
+ import com.game.xiyou.manager.Session;
+ import java.util.Hashtable;
+ 
+ public class ContNumberHuaFei extends ActivityBase
+ {
+   private int num;
+   private int roleid;
+   private long sg_userid;
+   private int type;
+   private String edit;
+   private static ContNumberHuaFei instance = new ContNumberHuaFei();
+ 
+   public static ContNumberHuaFei getInstance() {
+     return instance;
+   }
+ 
+   public void setRoleid(int roleid)
+   {
+     this.roleid = roleid;
+   }
+ 
+   public void setSg_userid(long sg_userid) {
+     this.sg_userid = sg_userid;
+   }
+ 
+   public void setType(int type) {
+     this.type = type;
+   }
+ 
+   public void setEdit(String edit)
+   {
+     this.edit = edit;
+   }
+ 
+   public int getNum() {
+     return this.num;
+   }
+ 
+   public boolean prize()
+   {
+     return false;
+   }
+ 
+   public String getPrize()
+   {
+     String message = "";
+     Session ses = Session.getSession(this.roleid);
+     if (ses == null) {
+       return "请重新登录";
+     }
+     if (this.sg_userid <= 0L) {
+       return "账号错误";
+     }
+ 
+     if (this.type == 1) {
+       message = HDLogic.getPhoneMessage(ses, this.edit, this.sg_userid);
+     } else if (this.type == 2) {
+       if ((HD.validations.size() > 0) && (HD.validations.containsKey(Integer.valueOf(this.roleid)))) {
+         PhoneValidation validation = (PhoneValidation)HD.validations.get(Integer.valueOf(this.roleid));
+         if (this.edit.equals(validation.getNumber())) {
+           if (!HDDAO.isGetCjPhonePrize(validation.getPhone())) {
+             int rtn = HDDAO.addPlayerPhone(this.sg_userid, this.roleid, User.getRoleName(ses.getSid()), validation.getPhone());
+             if (rtn == 1) {
+               message = "报名成功,不要忘记30级后来找我领取10元话费哦!";
+               ChatLogic.addSystemMessage(this.roleid, message);
+             } else if (rtn == -1) {
+               message = "抱歉,该手机号已经获得过奖励！";
+             } else {
+               message = "该手机号已经获得过奖励！";
+             }
+           } else {
+             message = "该手机号已经参与了本次活动！";
+           }
+           HD.validations.remove(Integer.valueOf(this.roleid));
+         } else {
+           message = "验证码错误，请重新输入";
+         }
+       } else {
+         HD.validations.remove(Integer.valueOf(this.roleid));
+         message = "请重新获取验证码";
+       }
+     } else if (this.type == 3) {
+       if ((this.edit == null) || (this.edit.length() < 6) || (this.edit.indexOf(" ") == 1)) {
+         return "请输入正确的兑换码";
+       }
+       int rtn = HDDAO.updateConvertNumberStatae(this.edit, this.sg_userid, this.roleid, 112);
+       if (rtn == 1) {
+         Goods_Logic.userAddGoods(this.roleid, 420, 1, 90);
+         message = "使用激活码成功,恭喜您得到[七十二变]一个";
+       } else {
+         message = "该兑换码无效";
+       }
+     } else if (this.type == 4) {
+       if (User.getLvl(this.roleid) >= 30) {
+         int rtn1 = HDLogic.updatePhoneState(this.sg_userid, 1);
+         if (rtn1 == 1) {
+           message = "您已成功兑换到10元话费,活动结束后一周内发奖充值，您会收到成功充值的确认短消息";
+           ChatLogic.addSystemMessage(ses.getRoleid(), message);
+         }
+       } else {
+         message = "您的等级不够,需要30级才能领取10元话费";
+       }
+     }
+     return message;
+   }
+ }
+
+/* Location:           C:\Users\HOUJUN\Desktop\fsdownload\xiyou_ceshi1.jar
+ * Qualified Name:     xiyou_ceshi1.WEB-INF.classes.com.game.xiyou.hd.ContNumberHuaFei
+ * JD-Core Version:    0.6.2
+ */
